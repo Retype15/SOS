@@ -8,7 +8,6 @@
 using Barotrauma;
 using Barotrauma.LuaCs.Data;
 using Microsoft.Xna.Framework;
-using MonoMod.Utils;
 
 using SOS.Extensions;
 using SOS.GUI;
@@ -40,7 +39,8 @@ namespace SOS.Configs.TCWP
             RightPanelWidth = _rightPanelWidth.Value;
             IsMaximized = _isMaximized.Value;
             CustomLayouts.Clear();
-            CustomLayouts.AddRange<string, TPLayout>(WindowConfigHelper.XmlToLayouts(_customLayoutsRaw.Value));
+            foreach (var (name, layout) in WindowConfigHelper.XmlToLayouts(_customLayoutsRaw.Value))
+                CustomLayouts[name] = layout;
             _loaded = true;
         }
 
