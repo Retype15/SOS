@@ -2,7 +2,8 @@
 
     <PropertyGroup>
         <SdkPlatformFolder>OSX</SdkPlatformFolder>
-        <SdkMonoGameAssembly>MonoGame.Framework.MacOS.NetStandard</SdkMonoGameAssembly>
+        <BuildTarget>Client</BuildTarget>
+        <PlatformName>Mac</PlatformName>
         <OutputPath>bin\OSX\</OutputPath>
     </PropertyGroup>
 

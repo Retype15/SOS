@@ -150,9 +150,9 @@ namespace SOS.GUI
                     var old = tabs[existing];
                     try { _contentArea.RemoveChild(old.Content); } catch { }
                     try { _buttonArea.Content.RemoveChild(old.Button); } catch { }
-                    tabs[existing] = new(id, tab, content, button);
+                    tabs[existing] = new(id.ToIdentifier(), tab, content, button);
                 }
-                else tabs.Add(new(id, tab, content, button));
+                else tabs.Add(new(id.ToIdentifier(), tab, content, button));
             }
             catch (Exception ex)
             {
@@ -343,7 +343,7 @@ namespace SOS.GUI
         {
             var found = tabs.FirstOrDefault((t) => t.Tab == tab);
             if (found != null) return found.Id;
-            return tab.GetType().FullName ?? tab.GetType().Name;
+            return (tab.GetType().FullName ?? tab.GetType().Name).ToIdentifier();
         }
 
         /// <summary>

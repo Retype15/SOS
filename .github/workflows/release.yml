@@ -18,10 +18,6 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
-      - name: Restore Refs
-        shell: pwsh
-        run: ./restore-refs.ps1 -Token "${{ github.token }}"
-
       - name: Set mod version from tag
         shell: pwsh
         run: |

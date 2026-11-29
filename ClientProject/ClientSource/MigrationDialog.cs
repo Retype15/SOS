@@ -164,7 +164,7 @@ namespace SOS
 
                 // Restore last selected item
                 if (!lastItemId.IsNullOrEmpty())
-                    cfg.CurrentTarget = PrefabHelper.Find(lastItemId);
+                    cfg.CurrentTarget = PrefabHelper.Find(lastItemId.ToIdentifier());
 
                 // save
                 ConfigHelper.SaveConfigs();

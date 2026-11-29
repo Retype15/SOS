@@ -6,11 +6,6 @@ param(
 Write-Host "=== SOS Build Script ==="
 Write-Host "Configuration: $Configuration"
 
-& "$PSScriptRoot\restore-refs.ps1"
-if (-not $?) {
-    throw "restore-refs.ps1 failed"
-}
-
 Write-Host "Restoring packages..."
 dotnet restore SOS.sln
 if (-not $?) {

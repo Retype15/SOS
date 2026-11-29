@@ -47,6 +47,10 @@ namespace SOS
         public abstract bool Remove(Identifier id);
         public abstract bool CleanInstance(Identifier id);
         public abstract bool SetActive(Identifier id, bool state);
+
+        public bool Remove(string id) => Remove(id.ToIdentifier());
+        public bool CleanInstance(string id) => CleanInstance(id.ToIdentifier());
+        public bool SetActive(string id, bool state) => SetActive(id.ToIdentifier(), state);
         public abstract void Clean();
         public abstract void CleanInstances();
 
@@ -483,6 +487,9 @@ namespace SOS
 
         public Entry? Get(Identifier id)
             => entries.TryGetValue(id, out Entry? entry) ? entry : null;
+
+        public Entry? Get(string id)
+            => Get(id.ToIdentifier());
 
         public Entry? First()
         {

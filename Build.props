@@ -14,5 +14,15 @@
         <PackageReference Include="FluentResults" Version="3.16.0" />
     </ItemGroup>
 
+    <ItemGroup Condition="'$(BuildTarget)' != ''">
+        <PackageReference Include="Barotrauma.ReferenceAssemblies.Vanilla.Publicized" Version="*-*" PrivateAssets="all" />
+        <PackageReference Include="Barotrauma.ReferenceAssemblies.Libraries" Version="*-*" PrivateAssets="all" />
+        <PackageReference Include="LuaCsForBarotraumaPlugin.$(BuildTarget)" Version="*-*" />
+        <PackageReference Include="HarmonyX" Version="2.16.0" PrivateAssets="all" />
+        <PackageReference Include="Krafs.Publicizer" Version="2.3.2" PrivateAssets="all" />
+
+        <Publicize Include="LuaCsForBarotraumaPluginClient" />
+    </ItemGroup>
+
     <Import Project="CheckLocalization.targets" />
 </Project>

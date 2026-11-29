@@ -2,7 +2,8 @@
 
     <PropertyGroup>
         <SdkPlatformFolder>Linux</SdkPlatformFolder>
-        <SdkMonoGameAssembly>MonoGame.Framework.Linux.NetStandard</SdkMonoGameAssembly>
+        <BuildTarget>Client</BuildTarget>
+        <PlatformName>Linux</PlatformName>
         <OutputPath>bin\Linux\</OutputPath>
     </PropertyGroup>
 

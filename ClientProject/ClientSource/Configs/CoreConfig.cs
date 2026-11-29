@@ -118,7 +118,7 @@ namespace SOS.Configs
         private Prefab? _currentTarget;
         public Prefab? CurrentTarget
         {
-            get => _currentTarget ??= PrefabHelper.FindOrFirst(_lastItemId.Value);
+            get => _currentTarget ??= PrefabHelper.FindOrFirst(_lastItemId.Value.ToIdentifier());
             set => _currentTarget = value;
         }
 

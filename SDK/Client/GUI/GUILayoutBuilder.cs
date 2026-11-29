@@ -296,7 +296,7 @@ namespace SOS.GUI
             for (int i = 0; i < idList.Count; i++)
             {
                 string id = idList[i];
-                Prefab? found = PrefabHelper.Find(id);
+                Prefab? found = PrefabHelper.Find(id.ToIdentifier());
 
                 if (found != null) data.Add(found);
                 else data.Add(fallbackFilterPrefix.HasValue ? $"{fallbackFilterPrefix}{id}" : id);
