@@ -14,15 +14,12 @@
         <PackageReference Include="FluentResults" Version="3.16.0" />
     </ItemGroup>
 
-    <PropertyGroup>
-        <PublicizerExcludeAssets Condition="'$(SdkPlatformFolder)' == ''">contentFiles</PublicizerExcludeAssets>
-    </PropertyGroup>
-
     <ItemGroup Condition="'$(BuildTarget)' != ''">
         <PackageReference Include="Barotrauma.ReferenceAssemblies.Vanilla.Publicized" Version="*-*" PrivateAssets="all" />
         <PackageReference Include="Barotrauma.ReferenceAssemblies.Libraries" Version="*-*" PrivateAssets="all" />
         <PackageReference Include="LuaCsForBarotraumaPlugin.$(BuildTarget)" Version="*-*" />
-        <PackageReference Include="Krafs.Publicizer" Version="2.3.2" PrivateAssets="all" ExcludeAssets="$(PublicizerExcludeAssets)" />
+        <PackageReference Include="MonoMod.Utils" Version="25.0.11" PrivateAssets="all" ExcludeAssets="runtime" />
+        <PackageReference Include="Krafs.Publicizer" Version="2.3.2" PrivateAssets="all" ExcludeAssets="contentFiles" />
 
         <Publicize Include="LuaCsForBarotraumaPluginClient" />
     </ItemGroup>
