@@ -169,9 +169,9 @@ $(function(){initNavTree('_g_u_i_tab_8cs_source.html','',''); });
 <div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>                    var old = <a class="code hl_variable" href="class_s_o_s_1_1_g_u_i_1_1_g_u_i_tab-1-g.html#a4fc7d42357e6f19fcfd1010b627611be">tabs</a>[existing];</div>
 <div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>                    <span class="keywordflow">try</span> { _contentArea.RemoveChild(old.Content); } <span class="keywordflow">catch</span> { }</div>
 <div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>                    <span class="keywordflow">try</span> { _buttonArea.Content.RemoveChild(old.Button); } <span class="keywordflow">catch</span> { }</div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>                    <a class="code hl_variable" href="class_s_o_s_1_1_g_u_i_1_1_g_u_i_tab-1-g.html#a4fc7d42357e6f19fcfd1010b627611be">tabs</a>[existing] = <span class="keyword">new</span>(id, tab, content, button);</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>                    <a class="code hl_variable" href="class_s_o_s_1_1_g_u_i_1_1_g_u_i_tab-1-g.html#a4fc7d42357e6f19fcfd1010b627611be">tabs</a>[existing] = <span class="keyword">new</span>(<span class="keywordtype">id</span>.ToIdentifier(), tab, content, button);</div>
 <div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>                }</div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>                <span class="keywordflow">else</span> <a class="code hl_variable" href="class_s_o_s_1_1_g_u_i_1_1_g_u_i_tab-1-g.html#a4fc7d42357e6f19fcfd1010b627611be">tabs</a>.Add(<span class="keyword">new</span>(<span class="keywordtype">id</span>, tab, content, button));</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>                <span class="keywordflow">else</span> <a class="code hl_variable" href="class_s_o_s_1_1_g_u_i_1_1_g_u_i_tab-1-g.html#a4fc7d42357e6f19fcfd1010b627611be">tabs</a>.Add(<span class="keyword">new</span>(<span class="keywordtype">id</span>.ToIdentifier(), tab, content, button));</div>
 <div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>            }</div>
 <div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>            <span class="keywordflow">catch</span> (Exception ex)</div>
 <div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>            {</div>
@@ -335,7 +335,7 @@ $(function(){initNavTree('_g_u_i_tab_8cs_source.html','',''); });
 <div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>        {</div>
 <div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>            var found = tabs.FirstOrDefault((t) =&gt; t.Tab == tab);</div>
 <div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span>            <span class="keywordflow">if</span> (found != <span class="keyword">null</span>) <span class="keywordflow">return</span> found.Id;</div>
-<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>            <span class="keywordflow">return</span> tab.GetType().FullName ?? tab.GetType().Name;</div>
+<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span>            <span class="keywordflow">return</span> (tab.GetType().FullName ?? tab.GetType().Name).ToIdentifier();</div>
 <div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>        }</div>
 <div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span></div>
 <div class="foldopen" id="foldopen00355" data-start="{" data-end="}">
